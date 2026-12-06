@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "treetop-scramble";
-  version = "1.0.0";
+  version = "1.1.0";
   format = "other";
   src = ./.;
 
@@ -18,6 +18,7 @@ pkgs.python3Packages.buildPythonApplication {
 
   dontWrapGApps = true;
   installPhase = ''
+    install -Dm644 app_voices.py $out/${pkgs.python3.sitePackages}/app_voices.py
     install -Dm755 treetop_scramble.py $out/bin/treetop-scramble
     install -Dm644 treetop-scramble.desktop $out/share/applications/treetop-scramble.desktop
   '';

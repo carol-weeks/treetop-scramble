@@ -34,6 +34,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
+import app_voices  # noqa: E402
+
 try:
     gi.require_version("Gst", "1.0")
     from gi.repository import Gst  # noqa: E402
@@ -730,7 +732,7 @@ class Game:
 # Speech and sound
 # --------------------------------------------------------------------------
 class Speaker:
-    """espeak-ng voice. Messages queue up; urgent ones interrupt."""
+    """The voice chosen in app_voices. Messages queue up; urgent ones interrupt."""
 
     def __init__(self):
         self.exe = shutil.which("espeak-ng") or shutil.which("espeak")
@@ -758,8 +760,7 @@ class Speaker:
         if self.queue and not (self.proc is not None and self.proc.poll() is None):
             text = self.queue.pop(0)
             try:
-                self.proc = subprocess.Popen([self.exe, "-s", str(self.rate), "--", text],
-                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.proc = app_voices.start(text, self.rate)
             except OSError:
                 self.proc = None
         return True
@@ -1240,6 +1241,9 @@ class TreetopScramble(Gtk.Window):
         check(5, "Speak ladders and _gaps", "speak_cues",
               "Say ladder up, ladder down and gap ahead as you walk")
         box.pack_start(grid, False, False, 0)
+        vrow = app_voices.voice_row(before=self.speaker.stop, get_rate=lambda: self.speaker.rate)
+        vrow.set_halign(Gtk.Align.CENTER)
+        box.pack_start(vrow, False, False, 0)
 
         buttons = Gtk.Box(spacing=12)
         buttons.set_halign(Gtk.Align.CENTER)
