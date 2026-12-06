@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Treetop Scramble
+GenericName=Climbing Platform Game
+Comment=Help Hazel the squirrel climb the tree and jump the pinecones. Playable by sound.
+Exec=treetop-scramble
+Icon=applications-games
+Terminal=false
+Categories=Game;ActionGame;Accessibility;GTK;
+Keywords=platform;climb;jump;arcade;squirrel;blind;accessible;audio;
